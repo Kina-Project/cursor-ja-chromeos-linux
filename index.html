@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<title>Cursor 日本語化ガイド（ChromeOS / Linux 版）</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    line-height: 1.8;
+    color: #222;
+    background: #fafafa;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+  header {
+    border-bottom: 3px solid #2b6cb0;
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+  }
+  h1 {
+    font-size: 28px;
+    margin: 0 0 8px;
+    color: #1a365d;
+  }
+  .meta {
+    font-size: 13px;
+    color: #666;
+  }
+  h2 {
+    background: linear-gradient(90deg, #2b6cb0 0%, #4299e1 100%);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    margin-top: 48px;
+    font-size: 22px;
+  }
+  h3 {
+    color: #2b6cb0;
+    border-left: 4px solid #2b6cb0;
+    padding-left: 12px;
+    margin-top: 32px;
+  }
+  h4 {
+    color: #1a365d;
+    margin-top: 24px;
+  }
+  .note {
+    background: #fff8dc;
+    border-left: 4px solid #f59e0b;
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 4px;
+  }
+  .warning {
+    background: #fee2e2;
+    border-left: 4px solid #dc2626;
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 4px;
+  }
+  .info {
+    background: #dbeafe;
+    border-left: 4px solid #2b6cb0;
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 4px;
+  }
+  .tip {
+    background: #d1fae5;
+    border-left: 4px solid #10b981;
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 4px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  th, td {
+    border: 1px solid #e2e8f0;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 14px;
+  }
+  th {
+    background: #edf2f7;
+    font-weight: 600;
+  }
+  code {
+    background: #f1f5f9;
+    color: #dc2626;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: "SF Mono", "Cascadia Code", Menlo, monospace;
+    font-size: 13px;
+  }
+  pre {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 16px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 13px;
+  }
+  pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+  }
+  .screenshot {
+    margin: 20px 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .screenshot img {
+    width: 100%;
+    display: block;
+    background: #f8fafc;
+  }
+  .screenshot.narrow img {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .screenshot.compact img {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .screenshot .caption {
+    padding: 10px 16px;
+    font-size: 13px;
+    color: #475569;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+  }
+  .screenshot .caption a {
+    color: #2b6cb0;
+    text-decoration: none;
+  }
+  .screenshot .caption a:hover {
+    text-decoration: underline;
+  }
+  .link-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 10px 0;
+    background: white;
+    transition: all 0.2s;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+  .link-card:hover {
+    border-color: #4299e1;
+    box-shadow: 0 2px 8px rgba(66,153,225,0.15);
+  }
+  .link-card .title {
+    color: #2b6cb0;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .link-card .url {
+    color: #64748b;
+    font-size: 12px;
+    word-break: break-all;
+  }
+  .toc {
+    background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%);
+    border: 2px solid #2b6cb0;
+    border-radius: 10px;
+    padding: 20px 28px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 12px rgba(43,108,176,0.1);
+  }
+  .toc .toc-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a365d;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #2b6cb0;
+    padding-bottom: 8px;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 24px;
+    columns: 1;
+  }
+  .toc li {
+    padding: 6px 0;
+    line-height: 1.6;
+  }
+  .toc a {
+    color: #2b6cb0;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.15s;
+    display: inline-block;
+  }
+  .toc a:hover {
+    color: #1a365d;
+    text-decoration: underline;
+    transform: translateX(3px);
+  }
+  .back-to-top {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 4px 12px;
+    background: #edf2f7;
+    color: #2b6cb0;
+    border-radius: 4px;
+    font-size: 12px;
+    text-decoration: none;
+    border: 1px solid #e2e8f0;
+  }
+  .back-to-top:hover {
+    background: #2b6cb0;
+    color: white;
+  }
+  .float-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #2b6cb0;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    z-index: 100;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .float-top:hover {
+    background: #1a365d;
+  }
+  .check-list {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px 24px;
+  }
+  .check-list li {
+    margin: 8px 0;
+    list-style: none;
+  }
+  .check-list li::before {
+    content: "☐ ";
+    color: #2b6cb0;
+    font-weight: bold;
+    margin-right: 6px;
+  }
+  .os-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .badge-mac { background: #f3f4f6; color: #374151; }
+  .badge-win { background: #dbeafe; color: #1e40af; }
+  .badge-linux { background: #fef3c7; color: #92400e; }
+  .badge-chromeos { background: #d1fae5; color: #065f46; }
+  .badge-all { background: #e9d5ff; color: #6b21a8; }
+  footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 13px;
+    color: #64748b;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Cursor 日本語化ガイド（ChromeOS / Linux 版）</h1>
+  <div class="meta">最終更新日：2026-04-16 ／ 作成：高橋まなみ ／ 対象：受講生 ／ <strong>ファクトチェック済み（Codex 2026-04-16）</strong></div>
+</header>
+
+<div class="warning" style="margin-bottom: 32px;">
+  ⚠️ <strong>情報の鮮度について：</strong> Cursor は料金プラン・モデル一覧・UI名称（Agent / Composer / Chat）が数ヶ月単位で変わります。<strong>2026年4月時点</strong>の情報で書いていますが、本番利用時は必ず以下の公式ページで最新情報を確認してください：
+  <ul>
+    <li>料金： <a href="https://cursor.com/pricing" target="_blank">cursor.com/pricing</a></li>
+    <li>モデル： <a href="https://docs.cursor.com/models" target="_blank">docs.cursor.com/models</a></li>
+    <li>ルール： <a href="https://docs.cursor.com/context/rules" target="_blank">docs.cursor.com/context/rules</a></li>
+    <li>ショートカット： <a href="https://docs.cursor.com/kbd" target="_blank">docs.cursor.com/kbd</a></li>
+  </ul>
+</div>
+
+<div class="info">
+  <strong>📖 この資料について</strong><br>
+  ChromeOS（Chromebook）や Linux で Cursor を使って <strong>英語表示のまま困っている方</strong> 向けの日本語化セットアップガイドです。
+  Mac / Windows の方は <a href="#step4">ステップ4（日本語化）</a> からで OK。手順は全OS共通です。
+</div>
+
+<div class="toc" id="top">
+  <div class="toc-title">📋 目次（クリックで各セクションへジャンプ）</div>
+  <ol>
+    <li><a href="#intro">はじめに ／ ChromeOSでCursorを動かす仕組み</a></li>
+    <li><a href="#stumble">つまずきポイント一覧</a></li>
+    <li><a href="#step1">ステップ1：Linux環境（Crostini）を有効化 <span class="os-badge badge-chromeos">ChromeOS</span></a></li>
+    <li><a href="#step2">ステップ2：Cursor本体のインストール <span class="os-badge badge-linux">Linux</span> <span class="os-badge badge-chromeos">ChromeOS</span></a></li>
+    <li><a href="#step3">ステップ3：日本語入力の設定 <span class="os-badge badge-linux">Linux</span> <span class="os-badge badge-chromeos">ChromeOS</span></a></li>
+    <li><a href="#step4">ステップ4：Cursor本体の日本語化 <span class="os-badge badge-all">全OS共通</span></a></li>
+    <li><a href="#step5">ステップ5：日本語化のトラブル対処</a></li>
+    <li><a href="#step6">ステップ6：Cursor設定全般のつまづきポイント <span class="os-badge badge-all">全OS共通</span> 🆕</a></li>
+    <li><a href="#faq">よくある質問</a></li>
+    <li><a href="#checklist">チェックリスト</a></li>
+    <li><a href="#links">参考リンク集</a></li>
+  </ol>
+</div>
+
+<h2 id="intro">はじめに</h2>
+
+<h3>Mac / Windows の方へ</h3>
+<p>
+日本語化の手順（拡張機能インストール）は <strong>全OS共通</strong> なので、「<a href="#step4">ステップ4：Cursor本体の日本語化</a>」から進めれば同じ方法で日本語化できます。Linux/ChromeOS 特有の設定（Linux環境有効化・日本語入力設定）は不要です。
+</p>
+
+<h3>ChromeOS（Chromebook）の仕組み</h3>
+<p>
+ChromeOS本体では Cursor は直接動きません。<strong>Linux開発環境（Crostini）を有効化して Linux アプリとしてインストール</strong>するため、実質的に Linux版Cursor を使っている状態になります。したがって、<strong>ChromeOSユーザー＝Linux版Cursor の設定手順</strong>が当てはまります。
+</p>
+
+<div class="info">
+  💡 <strong>Cursor公式のダウンロードページ</strong>では、macOS / Windows / Linux すべてのインストーラーが配布されています。
+</div>
+
+<div class="screenshot">
+  <img src="スクショ/01_cursor公式ダウンロード.png" alt="Cursor公式ダウンロードページ" loading="lazy">
+  <div class="caption">
+    📷 <strong>Cursor公式ダウンロードページ</strong>（macOS / Windows / Linux全部揃っている）<br>
+    出典：<a href="https://cursor.com/download" target="_blank">https://cursor.com/download</a>
+  </div>
+</div>
+
+<h2 id="stumble">つまずきポイント一覧</h2>
+<p>Chromebook / Linux ユーザーが最初で詰まる順番：</p>
+
+<table>
+  <thead>
+    <tr><th>#</th><th>フェーズ</th><th>主なつまずきポイント</th><th>対象OS</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Linux環境の有効化</td><td>Crostini（Linux開発環境）を有効にする必要がある</td><td><span class="os-badge badge-chromeos">ChromeOS</span></td></tr>
+    <tr><td>2</td><td>Cursor本体のインストール</td><td><code>.deb</code> / <code>.AppImage</code> から導入</td><td><span class="os-badge badge-linux">Linux</span> <span class="os-badge badge-chromeos">ChromeOS</span></td></tr>
+    <tr><td>3</td><td>日本語入力の設定</td><td><code>fcitx5-mozc</code> を入れないと日本語が打てない</td><td><span class="os-badge badge-linux">Linux</span> <span class="os-badge badge-chromeos">ChromeOS</span></td></tr>
+    <tr><td>4</td><td>Cursor本体の日本語化</td><td>拡張機能「Japanese Language Pack」のインストール</td><td><span class="os-badge badge-all">全OS共通</span></td></tr>
+    <tr><td>5</td><td>日本語二重入力問題</td><td>Chromebook特有のIME相性問題</td><td><span class="os-badge badge-chromeos">ChromeOS</span></td></tr>
+  </tbody>
+</table>
+
+<h2 id="step1">ステップ1：Linux環境（Crostini）を有効化する <span class="os-badge badge-chromeos">ChromeOSのみ</span></h2>
+
+<p>Chromebookの「設定」→「Linux開発環境」をONにします。初期セットアップに数分かかります。</p>
+
+<div class="screenshot narrow">
+  <img src="スクショ/05_chromeos_linux有効化.png" alt="ChromeOS Linux環境有効化" loading="lazy">
+  <div class="caption">
+    📷 <strong>ChromebookでLinuxを有効化する手順</strong><br>
+    出典：<a href="https://catalyst-wakaba.com/linux-on-chrome-os/" target="_blank">初期設定＆日本語入力を使えるようにする方法｜ChromebookでLinux - 語りすと わかば</a>
+  </div>
+</div>
+
+<h3>関連記事</h3>
+<a href="https://catalyst-wakaba.com/linux-on-chrome-os/" target="_blank" class="link-card">
+  <div class="title">初期設定＆日本語入力を使えるようにする方法｜ChromebookでLinux</div>
+  <div class="url">catalyst-wakaba.com/linux-on-chrome-os/</div>
+</a>
+<a href="https://note.com/narusawa59/n/n5a86a98d6cdb" target="_blank" class="link-card">
+  <div class="title">Chrome OS Flex を日常で使う（2）日本語環境編｜鳴沢（note）</div>
+  <div class="url">note.com/narusawa59/n/n5a86a98d6cdb</div>
+</a>
+
+<h2 id="step2">ステップ2：Cursor本体のインストール <span class="os-badge badge-linux">Linux</span> <span class="os-badge badge-chromeos">ChromeOS</span></h2>
+
+<h3>配布形式（Linux版）</h3>
+<table>
+  <thead>
+    <tr><th>形式</th><th>対象ディストリ</th><th>特徴</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>.deb</code></td><td><strong>Debian系</strong>（Ubuntu / Debian / Chromebook Linux 等）</td><td>標準的なパッケージ管理</td></tr>
+    <tr><td><code>.rpm</code></td><td><strong>Fedora系</strong>（Fedora / RHEL / openSUSE 等）</td><td>RPM系パッケージ管理</td></tr>
+    <tr><td><code>.AppImage</code></td><td><strong>その他全般</strong>（deb/rpmが使えないディストリ）</td><td>ポータブル（インストール不要で実行可）</td></tr>
+    <tr><td>Flatpak</td><td>対応ディストリ</td><td>サンドボックス化</td></tr>
+  </tbody>
+</table>
+
+<div class="warning">
+  ⚠️ Ubuntu 22.04以降で <code>.AppImage</code> を使う場合は <code>libfuse2</code> パッケージが必要です。
+</div>
+
+<div class="screenshot narrow">
+  <img src="スクショ/02_linux_deb_インストール手順.png" alt="Linux deb版インストール手順" loading="lazy">
+  <div class="caption">
+    📷 <strong>Linux .deb版 Cursor インストール手順</strong>（ターミナルでコマンド実行）<br>
+    出典：<a href="https://it-dxblog.com/cursor-deb/" target="_blank">【Linux】Cursor deb版のインストール手順 | ひろぴよのDX日記</a>
+  </div>
+</div>
+
+<div class="screenshot narrow">
+  <img src="スクショ/03_linuxmint_cursor手順.png" alt="LinuxMint Cursor手順" loading="lazy">
+  <div class="caption">
+    📷 <strong>LinuxMintでのCursor利用手順</strong><br>
+    出典：<a href="https://johokankyo.com/?p=283" target="_blank">"AI搭載の最強コードエディタ"「Cursor」。LinuxMintでも、もちろん利用可能です。 | Johokankyo.com</a>
+  </div>
+</div>
+
+<div class="screenshot narrow">
+  <img src="スクショ/07_zenn_cursorインストール.png" alt="Zenn Cursorインストール" loading="lazy">
+  <div class="caption">
+    📷 <strong>Cursorインストール全OS解説</strong>（Mac/Windows/Linux 共通）<br>
+    出典：<a href="https://zenn.dev/umi_mori/books/ai-code-editor-cursor/viewer/install" target="_blank">Cursorのインストール方法（環境構築）| Zenn</a>
+  </div>
+</div>
+
+<h3>関連記事</h3>
+<a href="https://cursor.com/download" target="_blank" class="link-card">
+  <div class="title">Cursor 公式ダウンロードページ</div>
+  <div class="url">cursor.com/download</div>
+</a>
+<a href="https://it-dxblog.com/cursor-deb/" target="_blank" class="link-card">
+  <div class="title">【Linux】Cursor deb版のインストール手順 | ひろぴよのDX日記</div>
+  <div class="url">it-dxblog.com/cursor-deb/</div>
+</a>
+
+<h2 id="step3">ステップ3：日本語入力の設定 <span class="os-badge badge-linux">Linux</span> <span class="os-badge badge-chromeos">ChromeOS</span></h2>
+
+<p>Cursorは Electron（Chromium ベース）アプリなので、Linux環境に日本語入力が設定されていないと日本語が打てません。</p>
+
+<h3>設定コマンド（Ubuntu / Debian系 / ChromeOS Linux）</h3>
+
+<div class="warning">
+  ⚠️ 以下は <strong>Ubuntu / Debian系 / Chromebookの Crostini Linux環境</strong> 向けのコマンドです。Fedora / CentOS / Arch など他のディストリでは別のパッケージマネージャ（dnf / pacman等）を使います。
+</div>
+
+<pre><code>sudo apt update
+sudo apt install fcitx5 fcitx5-mozc fcitx5-configtool</code></pre>
+
+<div class="note">
+  📝 <code>fcitx5-mozc</code> 単体でも動く環境がありますが、<code>fcitx5</code> 本体と設定GUI（<code>fcitx5-configtool</code>）も一緒に入れるのが安全です。
+</div>
+
+<p>インストール後、Fcitx5 をデフォルトの日本語入力メソッドとして設定します。</p>
+
+<div class="screenshot compact">
+  <img src="スクショ/06_chromeosflex_日本語入力設定.png" alt="ChromeOS Flex 日本語入力設定" loading="lazy">
+  <div class="caption">
+    📷 <strong>ChromeOS Flex での日本語入力設定手順（5ステップ）</strong><br>
+    出典：<a href="https://www.hayapcs.com/20250316/" target="_blank">Chrome OS Flexで日本語入力の設定 | 林パソコン教室</a>
+  </div>
+</div>
+
+<h3>関連記事</h3>
+<a href="https://www.hayapcs.com/20250316/" target="_blank" class="link-card">
+  <div class="title">Chrome OS Flex で日本語入力の設定 | 林パソコン教室</div>
+  <div class="url">www.hayapcs.com/20250316/</div>
+</a>
+<a href="https://www.google.com/intl/ja/inputtools/chrome/chrome-os.html" target="_blank" class="link-card">
+  <div class="title">Chrome OS 拡張機能 – Google 入力ツール</div>
+  <div class="url">google.com/intl/ja/inputtools/chrome/chrome-os.html</div>
+</a>
+
+<h2 id="step4">ステップ4：Cursor本体の日本語化 <span class="os-badge badge-all">全OS共通</span></h2>
+
+<div class="tip">
+  ✅ <strong>ここから先の「言語パック導入の大枠」は Mac / Windows / Linux / ChromeOS で共通です。</strong>
+</div>
+
+<div class="note">
+  📝 ただし細部（ショートカット表記、再起動の挙動、Marketplace接続時のエラー対処）は OS 依存の部分があります。このページでは最大公約数で書いているので、自分のOSで見た目が違う場合は適宜読み替えてください。
+</div>
+
+<h3>手順</h3>
+
+<h4>1. 拡張機能パネルを開く</h4>
+<table>
+  <tbody>
+    <tr><td><span class="os-badge badge-mac">Mac</span></td><td><code>Cmd + Shift + X</code></td></tr>
+    <tr><td><span class="os-badge badge-win">Windows</span> <span class="os-badge badge-linux">Linux</span> <span class="os-badge badge-chromeos">ChromeOS</span></td><td><code>Ctrl + Shift + X</code></td></tr>
+  </tbody>
+</table>
+
+<h4>2. 「Japanese Language Pack for Visual Studio Code」を検索</h4>
+<p>検索バーに <code>Japanese Language Pack</code> と入力。</p>
+
+<h4>3. Microsoft公式のものをInstall</h4>
+<div class="warning">
+  ⚠️ <strong>必ず Microsoft 公式のもの</strong>を選択してください（発行元の表示で確認）。
+</div>
+
+<h4>4. 右下の「Restart」ボタンをクリック</h4>
+
+<h4>5. 再起動後、日本語化されていればOK</h4>
+<p>メニューや設定画面が日本語になっていれば成功。</p>
+
+<div class="screenshot narrow">
+  <img src="スクショ/08_日本語化5手順.png" alt="Cursor日本語化5手順" loading="lazy">
+  <div class="caption">
+    📷 <strong>Cursorを日本語化する5つの手順（画像付き）</strong><br>
+    出典：<a href="https://ma-vericks.com/blog/cursor-language-ja/" target="_blank">Cursorを日本語化する5つの手順！画像つきでサクッと解説 | ma-vericks</a>
+  </div>
+</div>
+
+<h3>手動で言語切り替えする場合</h3>
+<p>拡張機能を入れても日本語にならない時は：</p>
+<ol>
+  <li><code>Cmd/Ctrl + Shift + P</code> でコマンドパレットを開く</li>
+  <li><code>Configure Display Language</code> と入力</li>
+  <li><code>日本語 (ja)</code> を選択</li>
+  <li>Cursorを再起動</li>
+</ol>
+
+<div class="warning">
+  ⚠️ <strong>日本語化されない範囲</strong><br>
+  以下はCursor独自のUIで、<strong>現時点（2026年4月）では日本語化されません</strong>。英語のまま利用します。
+  <ul>
+    <li>Chat パネル</li>
+    <li>Composer パネル</li>
+    <li>Agent パネル</li>
+  </ul>
+  AIからの返答を日本語にしたい場合は、チャットで「日本語で回答してください」と指示するか、Rules に日本語対応を記載してください。
+</div>
+
+<h3>関連記事</h3>
+<a href="https://ma-vericks.com/blog/cursor-language-ja/" target="_blank" class="link-card">
+  <div class="title">Cursorを日本語化する5つの手順！画像つきでサクッと解説</div>
+  <div class="url">ma-vericks.com/blog/cursor-language-ja/</div>
+</a>
+<a href="https://fullfront.co.jp/blog/generative-ai/coding-generation/cursor-japanese-localization-setup-guide/" target="_blank" class="link-card">
+  <div class="title">Cursor日本語化完全ガイド｜設定手順からトラブル対処まで</div>
+  <div class="url">fullfront.co.jp/blog/.../cursor-japanese-localization-setup-guide/</div>
+</a>
+<a href="https://qiita.com/omo_taku/items/bb125560e916108541e4" target="_blank" class="link-card">
+  <div class="title">Cursorを日本語に設定する方法（Qiita）</div>
+  <div class="url">qiita.com/omo_taku/items/bb125560e916108541e4</div>
+</a>
+
+<h2 id="step5">ステップ5：日本語化トラブル対処</h2>
+
+<h3>5-1. 言語選択で「日本語」が表示されない</h3>
+<p>拡張機能が正しくインストールされていない可能性があります。</p>
+<p><strong>対処：</strong> 拡張機能を一度アンインストール → 再起動 → 再インストール。または VSIX ファイルから手動インストール。</p>
+
+<h3>5-2.「Signature verification was not executed」エラー <span class="os-badge badge-all">全OS共通</span></h3>
+<p>拡張機能の署名検証が失敗した場合に発生。<strong>Mac / Windows / Linux / ChromeOS いずれでも起こりえます</strong>。</p>
+<p><strong>対処：</strong> VSIX 手動インストールで回避。</p>
+
+<div class="screenshot narrow">
+  <img src="スクショ/09_日本語化トラブル対処.png" alt="日本語化トラブル対処" loading="lazy">
+  <div class="caption">
+    📷 <strong>日本語化できない場合のエラー・文字化け対処</strong><br>
+    出典：<a href="https://miralab.co.jp/media/cursor_japanese_error_fix/" target="_blank">Cursorの日本語化の方法を解説！選択できない場合やエラー・文字化けの対処法 | MiraLabAI</a>
+  </div>
+</div>
+
+<h3>5-3.【Chromebook特有】日本語が二重入力される</h3>
+<p>「今日」と打つと「今日今日」になる現象。</p>
+
+<div class="note">
+  <strong>原因：</strong> Electron（Cursorのフレームワーク）と Chromebook 日本語IMEの相性問題<br>
+  <strong>対処：</strong> 下記の note記事に詳しい解決策あり
+</div>
+
+<div class="screenshot narrow">
+  <img src="スクショ/04_chromebook_二重入力問題.png" alt="Chromebook二重入力問題の解決策" loading="lazy">
+  <div class="caption">
+    📷 <strong>ChromebookのCursorで日本語が二重入力される問題の解決策</strong><br>
+    出典：<a href="https://note.com/mubena_5454/n/nc5c1ddde4502" target="_blank">ChromebookのCursorで日本語が二重入力される問題の解決策｜むべな（note）</a>
+  </div>
+</div>
+
+<h3>5-4. Marketplaceにアクセスできない <span class="os-badge badge-all">全OS共通</span></h3>
+<p>VPN・プロキシ・ネットワーク制限により拡張機能マーケットプレイスに接続できない場合があります。<strong>Mac / Windows / Linux / ChromeOS すべてで起こりえます</strong>。</p>
+<p><strong>対処：</strong> VPN / プロキシを一時的にオフ、または社内ネットワークの場合はファイアウォール設定を確認。</p>
+
+<p><a href="#top" class="back-to-top">↑ 目次に戻る</a></p>
+
+<h2 id="step6">ステップ6：Cursor設定全般のつまづきポイント <span class="os-badge badge-all">全OS共通</span></h2>
+
+<div class="info">
+  💡 日本語化以外の、<strong>Cursorを使い始めるときに受講生がよく詰まるポイント</strong>をまとめました。Mac / Windows / Linux / ChromeOS すべての方が対象です。
+</div>
+
+<h3>6-1. 初回起動時の VS Code 設定インポートでつまづく</h3>
+<p>Cursorを初めて起動すると、「VS Codeの設定をインポートしますか？」と聞かれます。</p>
+<div class="tip">
+  ✅ <strong>対処：</strong> よくわからなければ <strong>Skip（スキップ）</strong> でOK。後から「Settings → Import from VS Code」でいつでも取り込めます。VS Codeを使ったことがない方は迷わずSkipで大丈夫です。
+</div>
+
+<h3>6-2. Chat / Composer / Agent の違いがわからない</h3>
+<p>Cursorの AI 機能は時期により呼び名や整理が変わっており、混乱の原因になっています。<strong>2026年4月時点の公式ドキュメント</strong>では、<strong>Agent を中心に、必要に応じて Ask や Inline Edit を使い分ける</strong>整理になっています。</p>
+
+<div class="note">
+  📝 <strong>以前の整理（〜2025年頃）：</strong> Chat / Composer / Agent の3モード。<br>
+  <strong>現在の整理（2026年4月時点）：</strong> Agent が主役。必要に応じて Ask や Custom Modes。Composerは独立機能として前面には出ていません（古い記事や動画では Composer 中心の説明が残っているので注意）。
+</div>
+
+<table>
+  <thead>
+    <tr><th>機能</th><th>できること</th><th>使いどころ</th><th>ショートカット</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Agent</strong>（メイン）</td>
+      <td>ファイルの読み書き・コード変更・ターミナル実行まで自律的に実行</td>
+      <td>基本はこれを使う。実装・修正・調査すべて</td>
+      <td><code>Cmd/Ctrl + I</code></td>
+    </tr>
+    <tr>
+      <td><strong>Ask</strong></td>
+      <td>コードの質問・会話のみ（ファイル変更なし）</td>
+      <td>意味を聞きたい／アルゴリズムの相談</td>
+      <td><code>Cmd/Ctrl + L</code></td>
+    </tr>
+    <tr>
+      <td><strong>Inline Edit</strong></td>
+      <td>選択箇所をその場で書き換え</td>
+      <td>関数だけ直したい、ピンポイント修正</td>
+      <td><code>Cmd/Ctrl + K</code></td>
+    </tr>
+    <tr>
+      <td>Custom Modes</td>
+      <td>自分でAgentの振る舞いをカスタム定義</td>
+      <td>上級者向け・プロジェクト固有フロー</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="tip">
+  ✅ <strong>受講生への説明：</strong> 「とりあえず <strong>Agent（<code>Cmd/Ctrl + I</code>）</strong> を開いて使えばOK」。質問だけしたいときは Ask、選択箇所の軽い修正は Inline Edit。<strong>勝手にファイル変更するので確認グセ</strong> をつけること。
+</div>
+
+<div class="warning">
+  ⚠️ 「Composer」という単語は古い記事・動画に多く出てきますが、現在の公式整理では前面に出ていません。受講生が検索時に混乱しないよう、「今は Agent を使う」と伝えるのが安全です。
+</div>
+
+<div class="screenshot narrow">
+  <img src="スクショ/10_cursor基本設定入門.png" alt="Cursor超入門 基本設定" loading="lazy">
+  <div class="caption">
+    📷 <strong>Cursor超入門：基本設定と画面の見方</strong><br>
+    出典：<a href="https://note.com/fuku_create/n/nae3795d05e27" target="_blank">【Cursor超入門】基本的な設定と画面の見方を知ろう (第5回)｜ふく（note）</a>
+  </div>
+</div>
+
+<h3>6-3. AIが英語で返答してくる</h3>
+<p>Cursor本体を日本語化しても、AIが英語で応答することがあります。</p>
+
+<div class="tip">
+  ✅ <strong>対処（3パターン）：</strong>
+  <ol>
+    <li>チャットで「<strong>日本語で答えてください</strong>」と明記</li>
+    <li>プロジェクトルートに <code>.cursorrules</code> ファイルを作って「日本語で回答してください」と書く</li>
+    <li>Settings → Rules for AI に「Respond in Japanese.」と記載（全プロジェクト共通）</li>
+  </ol>
+</div>
+
+<h3>6-4. AIモデルの切り替え方法がわからない</h3>
+<p>Cursorでは GPT / Claude / Gemini など複数のAIモデルが使えます。</p>
+
+<div class="tip">
+  ✅ <strong>切り替え方：</strong> Agent / Ask / Inline Edit の入力欄の下の <strong>モデル選択プルダウン</strong> をクリック → モデルを選ぶ。
+</div>
+
+<div class="warning">
+  ⚠️ <strong>個別モデル名は数ヶ月単位で入れ替わります。</strong> Cursorの公式モデル一覧は頻繁に更新されるため、受講生には「個別モデル名を覚える」より「まず Auto を試し、用途で切り替える感覚」を教える方が実用的です。
+</div>
+
+<h4>受講生への推奨（2026年4月時点）</h4>
+<table>
+  <thead>
+    <tr><th>使い方</th><th>推奨</th><th>理由</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>迷ったらコレ</strong></td><td><strong>Auto</strong></td><td>Cursorが用途に応じて最適モデルを自動選択。初心者はこれで十分。</td></tr>
+    <tr><td>コーディング全般</td><td>Claude Sonnet 系</td><td>コード品質・日本語ともに安定。世代（4 / 4.5 / 5）は時期で変わる。</td></tr>
+    <tr><td>難しい設計・推論</td><td>Claude Opus 系 / OpenAI o系（o3, o4-mini等）</td><td>深い思考が必要なとき</td></tr>
+    <tr><td>速さ重視・軽い作業</td><td>Haiku 系 / Gemini Flash 系</td><td>レスポンス速い・コスト安い</td></tr>
+    <tr><td>最新モデルを見たい</td><td>公式docsで確認</td><td>→ <a href="https://docs.cursor.com/models" target="_blank">docs.cursor.com/models</a></td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  📝 現時点の公式モデル一覧には Claude 4 Sonnet / Opus、Gemini 2.5 Pro / Flash、GPT-4.1、o3、o4-mini、Grok 4系 などが含まれています（随時更新）。
+</div>
+
+<div class="screenshot narrow">
+  <img src="スクショ/12_aiモデル比較.png" alt="Cursor AIモデル比較" loading="lazy">
+  <div class="caption">
+    📷 <strong>Cursorで使えるAIモデル比較（GPT・Claude・Gemini）</strong><br>
+    出典：<a href="https://ai-keiei.shift-ai.co.jp/cursor-ai-model-comparison/" target="_blank">Cursorで使えるAIモデルを比較！GPT-5・Claude・Geminiの違いと選び方 | AI経営総合研究所</a>
+  </div>
+</div>
+
+<h3>6-5. 日本語入力の「変換確定」でEnterが送信されてしまう問題 <span class="os-badge badge-all">全OS共通</span></h3>
+<p>チャットで日本語を打っているとき、変換確定のつもりでEnterを押すと、<strong>途中のメッセージが送信されてしまう</strong>問題。<strong>Mac / Windows / Linux / ChromeOS すべての日本語ユーザーが遭遇する問題</strong>です。</p>
+
+<div class="warning">
+  ⚠️ <strong>原因：</strong> Electron系アプリ（Cursor含む）がIMEの変換確定Enterと送信Enterを区別できない仕様。環境によってはIMEの設定で回避できます。
+</div>
+
+<div class="tip">
+  ✅ <strong>対処法：</strong>
+  <ul>
+    <li><strong>Macユーザー</strong>：「入力ソース」設定で「変換候補ウィンドウでEnterを使わない」にする／<strong>「Google日本語入力」を使う</strong>（Appleデフォルトより相性◎）</li>
+    <li><strong>Windowsユーザー</strong>：Microsoft IMEの「キー／タッチのカスタマイズ」でEnter動作を変更／「Google日本語入力」に切替</li>
+    <li><strong>Linux / ChromeOSユーザー</strong>：Fcitx5 + Mozc の設定で「確定キー」をEnter以外（Space等）に変更、または二重入力系の issue として別途対処（ステップ5-3参照）</li>
+    <li><strong>全員向け裏技</strong>：送信は <code>Cmd/Ctrl + Enter</code> を使うクセをつける（変換確定の普通のEnterと分ける）</li>
+  </ul>
+</div>
+
+<div class="screenshot narrow">
+  <img src="スクショ/11_ime_enter問題解決.png" alt="日本語変換Enter問題の解決策" loading="lazy">
+  <div class="caption">
+    📷 <strong>MacOSの日本語変換Enter問題と解決方法</strong><br>
+    出典：<a href="https://zenn.dev/uzu_tech/articles/macos-ime-enter-solution" target="_blank">[MacOS] 日本語の変換と間違えて、Enterで文章が送信される問題を解決する | Zenn</a>
+  </div>
+</div>
+
+<h3>6-6. プロジェクトルール（Rules）の設定方法</h3>
+<p>プロジェクトごとに「AIにこう振る舞ってほしい」というルールを書く機能。Cursorが毎回自動で読み込みます。</p>
+
+<div class="warning">
+  ⚠️ <strong>重要な変更（2026年4月時点）：</strong>
+  旧形式の <code>.cursorrules</code>（プロジェクト直下の単一ファイル）は <strong>Legacy（非推奨）扱い</strong>になりました。まだ動きますが、<strong>新しい形式への移行が公式推奨</strong>です。古い記事・動画の多くは旧形式のままなので注意。
+</div>
+
+<h4>3種類の Rules（公式推奨）</h4>
+<table>
+  <thead>
+    <tr><th>種類</th><th>保存場所</th><th>対象</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Project Rules</strong></td>
+      <td><code>.cursor/rules/*.mdc</code><br>（プロジェクト直下の <code>.cursor/rules/</code> フォルダに複数ファイル）</td>
+      <td>プロジェクト固有のルール（推奨）</td>
+    </tr>
+    <tr>
+      <td><strong>User Rules</strong></td>
+      <td>Cursor Settings → Rules</td>
+      <td>すべてのプロジェクトで共通のルール（自分の好み）</td>
+    </tr>
+    <tr>
+      <td><strong>AGENTS.md</strong></td>
+      <td>プロジェクト直下の <code>AGENTS.md</code></td>
+      <td>Agent向けのプロジェクト説明（Claude Code等の他ツールとも互換）</td>
+    </tr>
+    <tr>
+      <td><code>.cursorrules</code>（旧）</td>
+      <td>プロジェクト直下の単一ファイル</td>
+      <td><strong>Legacy（非推奨）</strong>。まだ動くが新プロジェクトでは使わない。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4>書き方の例（Project Rules: <code>.cursor/rules/general.mdc</code>）</h4>
+<pre><code>---
+description: このプロジェクト共通のルール
+alwaysApply: true
+---
+
+# 言語設定
+- すべての回答は日本語で
+- コード内のコメントも日本語
+
+# コーディング規約
+- TypeScriptを使う
+- 関数は50行以内
+- テストを先に書く（TDD）
+
+# このプロジェクトについて
+- Next.js 14 + Tailwind CSS
+- 認証はClerkを使用</code></pre>
+
+<div class="tip">
+  ✅ <strong>受講生への説明：</strong> まず <strong>User Rules（Settings → Rules）</strong> に「日本語で答えて」の1行を入れるのが一番ラク。プロジェクト固有のルールが欲しくなったら <code>.cursor/rules/</code> に追加していく流れでOK。
+</div>
+
+<div class="note">
+  📝 公式ドキュメント： <a href="https://docs.cursor.com/context/rules" target="_blank">docs.cursor.com/context/rules</a>
+</div>
+
+<h3>6-7. プランと制限がわからない</h3>
+
+<div class="warning">
+  ⚠️ <strong>料金体系は2025〜2026年にかけて大きく変わっています。</strong>
+  「Premiumモデル月50回 / 500回」「Fast/Slow補完」といった以前の指標は廃止され、現在は <strong>usage（使用量）ベース＋agent usage枠</strong> に変わっています。古い記事の料金情報はほぼ全滅なので注意。
+</div>
+
+<h4>プラン一覧（2026年4月時点）</h4>
+<table>
+  <thead>
+    <tr><th>プラン</th><th>月額</th><th>特徴</th><th>対象</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Hobby</strong>（無料）</td><td>$0</td><td>limited agent usage ／ 基本機能は触れる</td><td>お試し・軽い学習</td></tr>
+    <tr><td><strong>Pro</strong></td><td>約$20/月</td><td>extended agent usage ／ frontier models ／ 通常はこれで十分</td><td>個人利用・受講生の推奨</td></tr>
+    <tr><td><strong>Pro+</strong></td><td>上位プラン</td><td>Pro の強化版（枠拡大）</td><td>日常的にヘビー利用</td></tr>
+    <tr><td><strong>Ultra</strong></td><td>上位プラン</td><td>さらに上位の枠</td><td>超ヘビーユーザー</td></tr>
+    <tr><td><strong>Teams</strong></td><td>チーム課金</td><td>組織管理・SSO等</td><td>会社・チーム利用</td></tr>
+    <tr><td><strong>Enterprise</strong></td><td>要問い合わせ</td><td>セキュリティ・監査・SAML等</td><td>大企業</td></tr>
+  </tbody>
+</table>
+
+<h4>料金の特徴</h4>
+<ul>
+  <li><strong>agent usage 制</strong>：Proでも枠を超えると slow modeになるか、usage-based課金でクレジット課金</li>
+  <li><strong>frontier models</strong>（Claude/GPT/Gemini等の上位モデル）利用権</li>
+  <li><strong>cloud agents / background agents</strong>：Pro以上で利用可能</li>
+  <li><strong>使用量ベース課金</strong>：枠を超えた分を従量で支払う選択肢</li>
+</ul>
+
+<div class="note">
+  📝 <strong>受講生への案内：</strong> まず Hobby（無料）で試して、触り始めて1〜2週間で「もっと使いたい」と感じたら Pro（$20/月）に上げるのが安全。<br>
+  最新の料金は必ず公式ページで確認： <a href="https://cursor.com/pricing" target="_blank">cursor.com/pricing</a>
+</div>
+
+<h3>6-8. Indexing（コードベース学習）が止まる・遅い</h3>
+<p>Cursorは開いたプロジェクトのコードをインデックス化して、AIがコードベース全体を把握します。</p>
+
+<div class="warning">
+  ⚠️ <strong>よくある問題：</strong>
+  <ul>
+    <li>巨大なリポジトリ（node_modulesや.venv含む）で止まる</li>
+    <li>Indexingが完了しないとAIが的外れな回答をする</li>
+  </ul>
+</div>
+
+<h4>除外ファイルは2種類ある</h4>
+<table>
+  <thead>
+    <tr><th>ファイル名</th><th>効果</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>.cursorignore</code></td>
+      <td><strong>AIが一切触れないように</strong>する<br>（Indexing / Tab補完 / Agent / Inline Edit / @参照 すべてから除外）</td>
+    </tr>
+    <tr>
+      <td><code>.cursorindexingignore</code></td>
+      <td><strong>Indexingだけ除外</strong>（AI自体は使えるが、コードベース検索対象から外す）<br>node_modules等、重いだけで参照したくない場合はこちら</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="tip">
+  ✅ <strong>対処：</strong>
+  <ol>
+    <li>プロジェクトルートに <code>.cursorignore</code> または <code>.cursorindexingignore</code> を作成</li>
+    <li>書き方は <code>.gitignore</code> と同じ</li>
+    <li><code>node_modules/</code>, <code>.venv/</code>, <code>dist/</code>, <code>build/</code> 等を除外</li>
+    <li>Settings → Features → Codebase Indexing で Re-index を実行</li>
+  </ol>
+</div>
+
+<div class="warning">
+  ⚠️ <strong>秘密情報保護の注意：</strong> <code>.cursorignore</code> はIndexingや @参照から外せますが、<strong>Agentのターミナル実行やMCPツールからは完全に隔離できません</strong>。Agentが <code>cat .env</code> のようにターミナル経由で読むことは物理的には可能です。本当に守りたい秘密情報（APIキー等）は、そもそもリポジトリに置かないか、<code>.env</code> を Git/プロジェクト外に置くなどの運用で守ってください。
+</div>
+
+<div class="note">
+  📝 公式ドキュメント： <a href="https://docs.cursor.com/context/ignore-files" target="_blank">docs.cursor.com/context/ignore-files</a>
+</div>
+
+<h3>6-9. GitHub連携・ログインが通らない</h3>
+<p>Cursorのアカウント作成でGitHubログインがうまく行かないケース。</p>
+
+<div class="tip">
+  ✅ <strong>対処：</strong>
+  <ul>
+    <li>ブラウザのポップアップブロックを解除</li>
+    <li>Cookieを受け入れる設定にする</li>
+    <li>Googleアカウントでログインに切り替え（GitHubよりトラブルが少ない）</li>
+    <li>会社PCでプロキシがある場合は、認証時だけVPN/プロキシオフ</li>
+  </ul>
+</div>
+
+<h3>6-10. キーボードショートカットが思ったように効かない</h3>
+<p>Cursorは基本的にVS Code準拠だが、一部Cursor独自のショートカットがある。</p>
+
+<div class="warning">
+  ⚠️ <strong>以下は「初期設定」のショートカットです。</strong> Cursorはキーバインド変更やモード設定でショートカットが変わります。正確な値は必ず Cursor内の「キーボードショートカット」画面か公式docsで確認してください： <a href="https://docs.cursor.com/kbd" target="_blank">docs.cursor.com/kbd</a>
+</div>
+
+<h4>覚えておきたい基本ショートカット（初期設定例）</h4>
+<table>
+  <thead>
+    <tr><th>操作</th><th>Mac</th><th>Windows / Linux</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Agent（メインAI）を開く</td><td><code>Cmd + I</code></td><td><code>Ctrl + I</code></td></tr>
+    <tr><td>Ask（チャットだけ）を開く</td><td><code>Cmd + L</code></td><td><code>Ctrl + L</code></td></tr>
+    <tr><td>Inline Edit（選択箇所をその場で修正）</td><td><code>Cmd + K</code></td><td><code>Ctrl + K</code></td></tr>
+    <tr><td>コマンドパレット</td><td><code>Cmd + Shift + P</code></td><td><code>Ctrl + Shift + P</code></td></tr>
+    <tr><td>ファイル検索</td><td><code>Cmd + P</code></td><td><code>Ctrl + P</code></td></tr>
+    <tr><td>全プロジェクト検索</td><td><code>Cmd + Shift + F</code></td><td><code>Ctrl + Shift + F</code></td></tr>
+    <tr><td>サイドバー表示/非表示</td><td><code>Cmd + B</code></td><td><code>Ctrl + B</code></td></tr>
+    <tr><td>ターミナル表示/非表示</td><td><code>Ctrl + `</code></td><td><code>Ctrl + `</code></td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  📝 他にも Background Agent、Mode Menu、モデル切替などのショートカットがあります。公式 <a href="https://docs.cursor.com/kbd" target="_blank">Keyboard Shortcuts ページ</a> が一次情報として一番確実です。
+</div>
+
+<h3>6-11. ターミナルの文字化け <span class="os-badge badge-linux">Linux</span> <span class="os-badge badge-chromeos">ChromeOS</span></h3>
+<p>Linux版でターミナル内の日本語が文字化けすることがあります。</p>
+
+<div class="warning">
+  ⚠️ 以下は <strong>Debian / Ubuntu系</strong>向けのコマンドです。Fedora系は <code>dnf install google-noto-cjk-fonts</code>、Arch系は <code>pacman -S noto-fonts-cjk</code> など、ディストリごとに異なります。
+</div>
+
+<div class="tip">
+  ✅ <strong>対処（Debian / Ubuntu系 / Crostini）：</strong>
+  <ul>
+    <li>日本語フォントをインストール： <code>sudo apt install fonts-noto-cjk</code></li>
+    <li>ロケール設定： <code>sudo locale-gen ja_JP.UTF-8</code></li>
+    <li>Cursorを再起動</li>
+  </ul>
+</div>
+
+<h3>6-12. 拡張機能が動かない・インストールできない</h3>
+<p>VS Code拡張機能の大半はそのまま使えますが、<strong>Cursor では動作しない／制限がかかる拡張機能が一部存在</strong>します。</p>
+
+<div class="tip">
+  ✅ <strong>対処：</strong>
+  <ul>
+    <li>Cursorは VS Code Marketplace ではなく <strong>Open VSX Registry</strong> をデフォルトで使うため、Marketplace限定の拡張機能は入らないことがある</li>
+    <li>動かない場合は <a href="https://open-vsx.org" target="_blank">open-vsx.org</a> に同等の代替版があるか確認</li>
+    <li>最新の対応状況は実測で確認（時期により変わる）</li>
+    <li>受講生向けの推奨拡張：Prettier、ESLint、GitLens、Error Lens、Japanese Language Pack</li>
+  </ul>
+</div>
+
+<p><a href="#top" class="back-to-top">↑ 目次に戻る</a></p>
+
+<h2 id="faq">よくある質問</h2>
+
+<h3>Q1. Cursor本体のインストール方法は全OSで同じ？</h3>
+<p>
+本体のインストール方法は異なりますが、<strong>日本語化手順は全OS完全に同じ</strong>です。
+</p>
+<ul>
+  <li><span class="os-badge badge-mac">Mac</span> <code>.dmg</code> をダウンロードしてドラッグ</li>
+  <li><span class="os-badge badge-win">Windows</span> <code>.exe</code> インストーラー</li>
+  <li><span class="os-badge badge-linux">Linux</span> <code>.AppImage</code> / <code>.deb</code> / Flatpak</li>
+  <li><span class="os-badge badge-chromeos">ChromeOS</span> Linux環境を有効化 → <code>.deb</code> でインストール</li>
+</ul>
+
+<h3>Q2. 日本語化後、AIも日本語で応答する？</h3>
+<p>メニュー・UIの日本語化と、AIの応答言語は別です。AIへの日本語指示や Rules への設定で制御します。</p>
+
+<h3>Q3. 英語のままでも問題ない？</h3>
+<p>使用に問題はありません。ただし初学者の方は日本語化した方が学習コストが下がります。</p>
+
+<h3>Q4. Cursor独自機能（Chat/Composer/Agent）も日本語にできる？</h3>
+<p>現時点（2026年4月）では<strong>できません</strong>。これらはCursor独自UIでVS Code拡張機能の対象外です。</p>
+
+<h2 id="checklist">受講生向けチェックリスト</h2>
+<p>日本語化が完了しているか確認：</p>
+<ul class="check-list">
+  <li>メニューバー（ファイル・編集・表示…）が日本語</li>
+  <li>設定画面（Settings）が日本語</li>
+  <li>コマンドパレットの表記が日本語</li>
+  <li>右クリックメニューが日本語</li>
+  <li>エラーメッセージが日本語</li>
+</ul>
+
+<h2 id="links">参考リンク集（全出典元）</h2>
+
+<h3>📌 Cursor本体・公式</h3>
+<a href="https://cursor.com/download" target="_blank" class="link-card">
+  <div class="title">Cursor 公式ダウンロード</div>
+  <div class="url">cursor.com/download</div>
+</a>
+
+<h3>📌 日本語化手順（全OS共通）</h3>
+<a href="https://ma-vericks.com/blog/cursor-language-ja/" target="_blank" class="link-card">
+  <div class="title">Cursorを日本語化する5つの手順！画像つきでサクッと解説</div>
+  <div class="url">ma-vericks.com/blog/cursor-language-ja/</div>
+</a>
+<a href="https://fullfront.co.jp/blog/generative-ai/coding-generation/cursor-japanese-localization-setup-guide/" target="_blank" class="link-card">
+  <div class="title">Cursor日本語化完全ガイド｜設定手順からトラブル対処まで</div>
+  <div class="url">fullfront.co.jp</div>
+</a>
+<a href="https://qiita.com/omo_taku/items/bb125560e916108541e4" target="_blank" class="link-card">
+  <div class="title">Cursorを日本語に設定する方法（Qiita）</div>
+  <div class="url">qiita.com/omo_taku/items/bb125560e916108541e4</div>
+</a>
+<a href="https://asbepartners.com/cursor-language-ja-setup/" target="_blank" class="link-card">
+  <div class="title">Cursorを日本語化する方法【備忘録】| アズビーパートナーズ</div>
+  <div class="url">asbepartners.com/cursor-language-ja-setup/</div>
+</a>
+<a href="https://mebee.info/2023/11/21/post-92760/" target="_blank" class="link-card">
+  <div class="title">Cursor 日本語化する | mebee</div>
+  <div class="url">mebee.info/2023/11/21/post-92760/</div>
+</a>
+<a href="https://note.com/l_mrk/n/nd8d02608966e" target="_blank" class="link-card">
+  <div class="title">Cursorエディタの日本語化完全ガイド｜AI駆動塾</div>
+  <div class="url">note.com/l_mrk/n/nd8d02608966e</div>
+</a>
+<a href="https://ai-souko.jp/archives/5" target="_blank" class="link-card">
+  <div class="title">Cursorエディタを日本語に切り替える手順 | AiSOUKO</div>
+  <div class="url">ai-souko.jp/archives/5</div>
+</a>
+<a href="https://ai-keiei.shift-ai.co.jp/cursor-japanese-setup/" target="_blank" class="link-card">
+  <div class="title">Cursorの日本語化で業務効率アップ！| AI経営総合研究所</div>
+  <div class="url">ai-keiei.shift-ai.co.jp/cursor-japanese-setup/</div>
+</a>
+<a href="https://note.com/unikoukokun/n/n342e90f197d6" target="_blank" class="link-card">
+  <div class="title">【完全版】Cursorエディタ初期設定ガイド｜ユニコ</div>
+  <div class="url">note.com/unikoukokun/n/n342e90f197d6</div>
+</a>
+<a href="https://note.com/mizupe/n/n0df6530446d0" target="_blank" class="link-card">
+  <div class="title">Cursorエディタの使い方：インストールから日本語化まで詳しく解説｜ふみペン</div>
+  <div class="url">note.com/mizupe/n/n0df6530446d0</div>
+</a>
+
+<h3>📌 Linux版Cursor</h3>
+<a href="https://it-dxblog.com/cursor-deb/" target="_blank" class="link-card">
+  <div class="title">【Linux】Cursor deb版のインストール手順 | ひろぴよのDX日記</div>
+  <div class="url">it-dxblog.com/cursor-deb/</div>
+</a>
+<a href="https://johokankyo.com/?p=283" target="_blank" class="link-card">
+  <div class="title">LinuxMintでのCursor利用手順 | Johokankyo.com</div>
+  <div class="url">johokankyo.com/?p=283</div>
+</a>
+<a href="https://zenn.dev/umi_mori/books/ai-code-editor-cursor/viewer/install" target="_blank" class="link-card">
+  <div class="title">Cursorのインストール方法（環境構築）| Zenn</div>
+  <div class="url">zenn.dev/umi_mori/books/ai-code-editor-cursor/viewer/install</div>
+</a>
+<a href="http://sheepdogjam.cocolog-nifty.com/blog/2024/02/post-017137.html" target="_blank" class="link-card">
+  <div class="title">AI機能を搭載するコードエディタ Cursor をインストールしてみました | 一日一事未満</div>
+  <div class="url">sheepdogjam.cocolog-nifty.com/blog/2024/02/post-017137.html</div>
+</a>
+
+<h3>📌 ChromeOS（Chromebook）・日本語入力</h3>
+<a href="https://catalyst-wakaba.com/linux-on-chrome-os/" target="_blank" class="link-card">
+  <div class="title">初期設定＆日本語入力を使えるようにする方法｜ChromebookでLinux</div>
+  <div class="url">catalyst-wakaba.com/linux-on-chrome-os/</div>
+</a>
+<a href="https://www.hayapcs.com/20250316/" target="_blank" class="link-card">
+  <div class="title">Chrome OS Flex で日本語入力の設定 | 林パソコン教室</div>
+  <div class="url">www.hayapcs.com/20250316/</div>
+</a>
+<a href="https://note.com/narusawa59/n/n5a86a98d6cdb" target="_blank" class="link-card">
+  <div class="title">Chrome OS Flex を日常で使う（2）日本語環境編｜鳴沢</div>
+  <div class="url">note.com/narusawa59/n/n5a86a98d6cdb</div>
+</a>
+<a href="https://www.google.com/intl/ja/inputtools/chrome/chrome-os.html" target="_blank" class="link-card">
+  <div class="title">Chrome OS 拡張機能 – Google 入力ツール</div>
+  <div class="url">google.com/intl/ja/inputtools/chrome/chrome-os.html</div>
+</a>
+<a href="https://news.mynavi.jp/article/20210708-1916613/" target="_blank" class="link-card">
+  <div class="title">Chromebookの日本語入力を正しく理解する | マイナビニュース</div>
+  <div class="url">news.mynavi.jp/article/20210708-1916613/</div>
+</a>
+<a href="https://support.google.com/chromebook/answer/1059492?hl=ja" target="_blank" class="link-card">
+  <div class="title">キーボード言語と特殊文字を指定する | Chromebook ヘルプ</div>
+  <div class="url">support.google.com/chromebook/answer/1059492</div>
+</a>
+
+<h3>📌 トラブルシューティング</h3>
+<a href="https://miralab.co.jp/media/cursor_japanese_error_fix/" target="_blank" class="link-card">
+  <div class="title">Cursorの日本語化の方法を解説！選択できない場合やエラー・文字化けの対処法 | MiraLabAI</div>
+  <div class="url">miralab.co.jp/media/cursor_japanese_error_fix/</div>
+</a>
+<a href="https://beiyan-tool.info/?p=1184" target="_blank" class="link-card">
+  <div class="title">Cursorエディターを日本語化できないときの対処法「Signature verification was not executed.」</div>
+  <div class="url">beiyan-tool.info/?p=1184</div>
+</a>
+<a href="https://note.com/mubena_5454/n/nc5c1ddde4502" target="_blank" class="link-card">
+  <div class="title">ChromebookのCursorで日本語が二重入力される問題の解決策｜むべな</div>
+  <div class="url">note.com/mubena_5454/n/nc5c1ddde4502</div>
+</a>
+
+<h3>📌 Cursor全般の使い方・設定</h3>
+<a href="https://note.com/fuku_create/n/nae3795d05e27" target="_blank" class="link-card">
+  <div class="title">【Cursor超入門】基本的な設定と画面の見方を知ろう (第5回)｜ふく</div>
+  <div class="url">note.com/fuku_create/n/nae3795d05e27</div>
+</a>
+<a href="https://qiita.com/ryamate/items/94a6170c4661242b4c1c" target="_blank" class="link-card">
+  <div class="title">AIエディターCursorを使い始める手順と基本的な使い方（Qiita）</div>
+  <div class="url">qiita.com/ryamate/items/94a6170c4661242b4c1c</div>
+</a>
+<a href="https://skillhub.jp/blogs/435" target="_blank" class="link-card">
+  <div class="title">【非エンジニア・初心者向け】AI搭載エディタ「Cursor」で爆速コーディングを目指す4つのコツ</div>
+  <div class="url">skillhub.jp/blogs/435</div>
+</a>
+
+<h3>📌 AIモデル・Chat/Composer/Agent</h3>
+<a href="https://docs.cursor.com/ja/guides/selecting-models" target="_blank" class="link-card">
+  <div class="title">Cursor 公式ドキュメント – モデルの選び方</div>
+  <div class="url">docs.cursor.com/ja/guides/selecting-models</div>
+</a>
+<a href="https://ai-keiei.shift-ai.co.jp/cursor-ai-model-comparison/" target="_blank" class="link-card">
+  <div class="title">Cursorで使えるAIモデルを比較！GPT-5・Claude・Geminiの違いと選び方</div>
+  <div class="url">ai-keiei.shift-ai.co.jp/cursor-ai-model-comparison/</div>
+</a>
+<a href="https://trends.codecamp.jp/blogs/media/how-to-use12" target="_blank" class="link-card">
+  <div class="title">Cursor Composerとは？Chat機能との違いや使い方を解説</div>
+  <div class="url">trends.codecamp.jp/blogs/media/how-to-use12</div>
+</a>
+<a href="https://qiita.com/Matsu_L/items/16a6f5fe0e47fd8d0015" target="_blank" class="link-card">
+  <div class="title">Cursor_ComposerってChat機能と何が違うの？（Qiita）</div>
+  <div class="url">qiita.com/Matsu_L/items/16a6f5fe0e47fd8d0015</div>
+</a>
+
+<h3>📌 日本語入力・IME問題</h3>
+<a href="https://zenn.dev/uzu_tech/articles/macos-ime-enter-solution" target="_blank" class="link-card">
+  <div class="title">[MacOS] 日本語の変換と間違えて、Enterで文章が送信される問題を解決する</div>
+  <div class="url">zenn.dev/uzu_tech/articles/macos-ime-enter-solution</div>
+</a>
+
+<footer>
+  <p>Cursor 日本語化ガイド（ChromeOS / Linux 版）｜リモラボ Pro AIディレクターコース 講師用資料</p>
+  <p>最終更新：2026-04-16</p>
+</footer>
+
+<a href="#top" class="float-top" title="目次に戻る">↑</a>
+
+</body>
+</html>
